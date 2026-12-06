@@ -27,3 +27,49 @@ A browser-based **Product Management System** designed to simplify product manag
 | localStorage | Persistent application data |
 | sessionStorage | Session information |
 | Git & Git
+## Code Snippets
+
+### 1. Inventory Stock Calculation
+
+The system calculates available stock using the following formula:
+
+```javascript
+availableStock = openingStock + purchasedQuantity - soldQuantity;
+```
+
+**Example:**
+```javascript
+let openingStock = 30;
+let purchasedQuantity = 20;
+let soldQuantity = 5;
+
+let availableStock =
+    openingStock + purchasedQuantity - soldQuantity;
+
+console.log(availableStock); // 45
+```
+
+### 2. Storing Data Using Local Storage
+
+The application uses browser localStorage to save product information.
+
+```javascript
+localStorage.setItem(
+    "pms_data_v1",
+    JSON.stringify(products)
+);
+```
+
+### 3. Retrieving Stored Data
+
+Previously saved data can be retrieved from localStorage.
+
+```javascript
+let products = JSON.parse(
+    localStorage.getItem("pms_data_v1")
+) || [];
+```
+
+### 4. Running the Project
+
+Since this is a frontend application, open the `index.html` file in a web browser to run the project.
